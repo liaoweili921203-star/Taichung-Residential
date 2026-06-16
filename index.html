@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERTICAL COMMONS · 垂直共生 — 臺中南屯大觀路 11 號</title>
+<meta name="description" content="VERTICAL COMMONS — Reclaiming Public Life Above the City. 臺中南屯大觀路 11 號集合住宅。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #0F0F0F;
+  --black: #1A1A1A;
+  --white: #FFFFFF;
+  --off: #F8F6F2;
+  --paper: #FAFAFA;
+  --gray-1: #5C5C5C;
+  --gray-2: #C8C8C8;
+  --gray-3: #E5E5E5;
+  --gray-4: #F0F0F0;
+  --coral: #D4856E;
+  --peach: #E8A89A;
+  --sage: #8DA89C;
+  --serif: 'Noto Serif TC', Georgia, serif;
+  --sans-en: 'Inter', -apple-system, sans-serif;
+  --sans-zh: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans-zh); color: var(--black); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: transparent; transition: all .3s ease;
+}
+.nav.scrolled { background: rgba(15,15,15,.95); backdrop-filter: blur(20px); padding: 0.8rem 3rem; }
+.nav-logo { font-family: var(--sans-en); font-size: 1rem; font-weight: 700; color: var(--white); letter-spacing: 4px; }
+.nav-logo span { color: var(--coral); }
+.nav-menu { display: flex; gap: 2.5rem; list-style: none; }
+.nav-menu a { font-family: var(--sans-en); font-size: 0.78rem; color: var(--white); letter-spacing: 2px; opacity: 0.7; transition: opacity .2s; text-transform: uppercase; }
+.nav-menu a:hover { opacity: 1; color: var(--coral); }
+.nav-cta { padding: 0.6rem 1.4rem; border: 1px solid var(--coral); color: var(--coral); font-family: var(--sans-en); font-size: 0.75rem; letter-spacing: 3px; transition: all .2s; text-transform: uppercase; }
+.nav-cta:hover { background: var(--coral); color: var(--dark); }
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh; position: relative; overflow: hidden;
+  background: var(--dark); display: flex; flex-direction: column;
+  justify-content: center; padding: 0 3rem;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+}
+.hero-bg-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(45deg, #1a1a1a, #1a1a1a 10px, #161616 10px, #161616 20px);
+  color: var(--coral); font-family: var(--sans-en); font-size: 0.8rem; letter-spacing: 3px;
+  opacity: 0.3;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,15,15,0.6) 0%, rgba(15,15,15,0.3) 50%, rgba(15,15,15,0.95) 100%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; width: 100%; }
+.hero-tag { font-family: var(--sans-en); font-size: 0.85rem; color: var(--coral); letter-spacing: 5px; margin-bottom: 2rem; }
+.hero h1 { font-family: var(--sans-en); font-weight: 900; font-size: clamp(4rem, 11vw, 12rem); line-height: 0.92; color: var(--white); letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+.hero h1 span { display: block; }
+.hero-subtitle { font-family: var(--sans-en); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 2rem); color: var(--coral); margin-bottom: 0.6rem; }
+.hero-subtitle-zh { font-family: var(--serif); font-size: clamp(0.95rem, 1.3vw, 1.2rem); color: var(--gray-2); font-style: italic; }
+
+.hero-meta {
+  position: absolute; bottom: 3rem; left: 3rem; right: 3rem; z-index: 3;
+  display: flex; justify-content: space-between; align-items: end;
+  border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem;
+}
+.hero-meta-block { color: var(--white); }
+.hero-meta-label { font-family: var(--sans-en); font-size: 0.7rem; color: var(--gray-2); letter-spacing: 3px; margin-bottom: 0.4rem; }
+.hero-meta-value { font-family: var(--sans-en); font-weight: 600; font-size: 0.95rem; letter-spacing: 1px; }
+.hero-scroll { color: var(--gray-2); font-family: var(--sans-en); font-size: 0.7rem; letter-spacing: 3px; writing-mode: vertical-rl; }
+.hero-scroll::after { content: ''; display: block; width: 1px; height: 30px; background: var(--coral); margin: 8px auto 0; }
+
+/* ===== SECTION COMMON ===== */
+section { padding: 8rem 3rem; }
+.container { max-width: 1400px; margin: 0 auto; }
+.section-tag { font-family: var(--sans-en); font-size: 0.8rem; color: var(--coral); letter-spacing: 4px; margin-bottom: 1rem; text-transform: uppercase; }
+.section-title { font-family: var(--sans-en); font-weight: 700; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin-bottom: 0.8rem; letter-spacing: -0.02em; }
+.section-title-zh { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.5rem); margin-bottom: 1.5rem; color: var(--black); }
+.section-lead { font-family: var(--sans-zh); font-size: 1.1rem; color: var(--gray-1); max-width: 700px; line-height: 1.8; margin-bottom: 4rem; }
+
+/* ===== INTRO / MANIFESTO ===== */
+.manifesto { background: var(--off); }
+.manifesto-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
+.manifesto-quote { font-family: var(--sans-en); font-style: italic; font-size: 1.5rem; line-height: 1.5; color: var(--black); border-left: 2px solid var(--coral); padding-left: 2rem; margin-bottom: 2rem; }
+.manifesto-quote-source { font-family: var(--sans-en); font-size: 0.85rem; color: var(--gray-1); padding-left: 2rem; }
+.manifesto-body p { margin-bottom: 1.4rem; font-size: 1.05rem; line-height: 1.85; color: var(--gray-1); }
+.manifesto-body p strong { color: var(--black); font-weight: 600; }
+
+/* ===== CONCEPT / 2 PILLARS ===== */
+.pillars { background: var(--dark); color: var(--white); }
+.pillars .section-title { color: var(--white); }
+.pillars .section-lead { color: var(--gray-2); }
+.pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem; }
+.pillar { padding: 3rem 2.5rem; border: 1px solid rgba(255,255,255,0.12); position: relative; transition: all .3s; }
+.pillar:hover { border-color: var(--coral); }
+.pillar-num { font-family: var(--sans-en); font-weight: 900; font-size: 5rem; color: var(--coral); line-height: 1; }
+.pillar h3 { font-family: var(--sans-en); font-weight: 700; font-size: 2rem; margin: 1rem 0 0.5rem; letter-spacing: -0.01em; }
+.pillar-zh { font-family: var(--serif); font-size: 1.2rem; color: var(--coral); margin-bottom: 2rem; }
+.pillar p { color: var(--gray-2); line-height: 1.8; margin-bottom: 1rem; }
+
+/* ===== LOCATION ===== */
+.location-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; }
+.location-map { background: var(--gray-4); aspect-ratio: 16/11; position: relative; }
+.placeholder-box {
+  width: 100%; height: 100%; min-height: 200px;
+  background: var(--gray-4);
+  border: 1px dashed var(--coral);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--coral); font-family: var(--sans-en); font-size: 0.85rem; letter-spacing: 2px; gap: 0.5rem;
+  text-align: center; padding: 1rem;
+}
+.placeholder-box::before { content: '◇'; font-size: 1.5rem; }
+.placeholder-box small { font-family: var(--sans-zh); font-size: 0.75rem; color: var(--gray-1); letter-spacing: 0; }
+.location-points { display: flex; flex-direction: column; gap: 1.5rem; }
+.loc-point { display: flex; gap: 1.2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--gray-3); }
+.loc-point-num { font-family: var(--sans-en); font-weight: 700; color: var(--coral); font-size: 0.9rem; min-width: 32px; }
+.loc-point-title { font-family: var(--sans-zh); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.3rem; }
+.loc-point-desc { color: var(--gray-1); font-size: 0.95rem; }
+
+/* ===== ARCHITECTURE / 4 STRATEGIES ===== */
+.architecture { background: var(--off); }
+.strategy-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.strategy { background: var(--white); padding: 2.5rem 1.8rem; transition: all .3s; cursor: default; }
+.strategy:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+.strategy-num { font-family: var(--sans-en); font-size: 0.85rem; color: var(--coral); letter-spacing: 2px; margin-bottom: 0.8rem; font-weight: 600; }
+.strategy h4 { font-family: var(--sans-en); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem; }
+.strategy-zh { font-family: var(--serif); font-size: 1rem; color: var(--black); margin-bottom: 1.2rem; }
+.strategy p { font-size: 0.92rem; color: var(--gray-1); line-height: 1.7; }
+
+/* ===== PUBLIC REALM / UNIQUE SELLING ===== */
+.public { background: var(--dark); color: var(--white); }
+.public .section-title { color: var(--white); }
+.public .section-lead { color: var(--gray-2); }
+.public-features { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.12); margin-top: 4rem; }
+.public-feature { background: var(--dark); padding: 3rem 2rem; }
+.public-feature-img { aspect-ratio: 4/3; background: rgba(255,255,255,0.05); margin-bottom: 1.5rem; }
+.public-feature-img .placeholder-box { background: rgba(255,255,255,0.03); color: var(--coral); border-color: rgba(212,133,110,0.3); }
+.public-feature-floor { font-family: var(--sans-en); font-size: 0.75rem; color: var(--coral); letter-spacing: 3px; margin-bottom: 0.5rem; }
+.public-feature h4 { font-family: var(--sans-en); font-size: 1.5rem; margin-bottom: 0.4rem; }
+.public-feature-zh { font-family: var(--serif); color: var(--gray-2); margin-bottom: 1rem; }
+.public-feature p { color: var(--gray-2); font-size: 0.92rem; line-height: 1.7; }
+
+/* ===== UNITS ===== */
+.units-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+.unit { border: 1px solid var(--gray-3); transition: all .3s; }
+.unit:hover { border-color: var(--coral); }
+.unit-image { aspect-ratio: 4/3; background: var(--gray-4); overflow: hidden; }
+.unit-image img { width: 100%; height: 100%; object-fit: cover; }
+.unit-plan { aspect-ratio: 4/3; background: var(--white); padding: 1rem; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--gray-3); }
+.unit-plan img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.unit-body { padding: 2rem; }
+.unit-tag { font-family: var(--sans-en); font-size: 0.7rem; letter-spacing: 3px; padding: 0.3rem 0.7rem; display: inline-block; color: var(--white); margin-bottom: 1rem; }
+.unit-tag.low { background: var(--coral); }
+.unit-tag.mid { background: var(--sage); }
+.unit-tag.high { background: #b89968; }
+.unit h4 { font-family: var(--sans-en); font-size: 1.6rem; margin-bottom: 0.3rem; font-weight: 700; }
+.unit-zh { font-family: var(--serif); font-size: 1.1rem; color: var(--gray-1); margin-bottom: 1.5rem; }
+.unit-specs { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.5rem; border-top: 1px solid var(--gray-3); padding-top: 1.2rem; }
+.spec-row { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.spec-row .label { color: var(--gray-1); }
+.spec-row .value { font-weight: 600; }
+.unit-cta { font-family: var(--sans-en); font-size: 0.8rem; letter-spacing: 2px; color: var(--coral); border-bottom: 1px solid var(--coral); padding-bottom: 2px; display: inline-block; text-transform: uppercase; }
+.interleaved-banner { background: var(--dark); color: var(--white); padding: 1.5rem 2rem; margin: 3rem 0; border-left: 3px solid var(--coral); }
+.interleaved-banner strong { color: var(--coral); font-family: var(--sans-en); letter-spacing: 2px; font-size: 0.85rem; display: block; margin-bottom: 0.4rem; }
+.interleaved-banner p { color: var(--gray-2); line-height: 1.7; font-size: 0.95rem; }
+
+/* ===== GALLERY ===== */
+.gallery { background: var(--off); }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 4rem; }
+.gallery-item { background: var(--gray-4); overflow: hidden; aspect-ratio: 4/3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.tall { grid-row: span 2; aspect-ratio: 3/4; }
+.gallery-item.large { grid-column: span 2; grid-row: span 2; aspect-ratio: 4/3; }
+.gallery-item.drawing { background: var(--white); }
+.gallery-item.drawing img { object-fit: contain; padding: 1rem; }
+.gallery-section { margin-top: 4rem; }
+.gallery-section-title { font-family: var(--sans-en); font-size: 0.85rem; color: var(--coral); letter-spacing: 3px; margin-bottom: 1.5rem; font-weight: 700; text-transform: uppercase; }
+
+/* ===== DATA / NUMBERS ===== */
+.data { background: var(--white); }
+.data-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--gray-3); margin-top: 3rem; }
+.data-item { padding: 3rem 1.5rem; border-right: 1px solid var(--gray-3); border-bottom: 1px solid var(--gray-3); }
+.data-item:last-child { border-right: none; }
+.data-num { font-family: var(--sans-en); font-weight: 700; font-size: 3.5rem; color: var(--black); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.data-num .unit { font-size: 1.2rem; color: var(--coral); margin-left: 0.4rem; }
+.data-label { font-family: var(--sans-zh); font-size: 0.85rem; color: var(--gray-1); }
+
+/* ===== CONTACT / FOOTER ===== */
+.contact { background: var(--dark); color: var(--white); }
+.contact .section-title, .contact .section-title-zh { color: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem; }
+.contact-info p { color: var(--gray-2); margin-bottom: 1.2rem; line-height: 1.8; }
+.contact-info strong { color: var(--white); display: block; font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 0.4rem; font-family: var(--sans-en); }
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-form input, .contact-form textarea, .contact-form select {
+  background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 0.8rem 0; color: var(--white); font-family: var(--sans-zh); font-size: 0.95rem;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--gray-2); }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: none; border-color: var(--coral); }
+.contact-form select option { background: var(--dark); }
+.contact-form button { background: var(--coral); color: var(--dark); border: none; padding: 1.2rem; font-family: var(--sans-en); font-weight: 600; letter-spacing: 3px; cursor: pointer; transition: all .2s; margin-top: 1rem; text-transform: uppercase; }
+.contact-form button:hover { background: var(--white); }
+
+footer { background: var(--black); padding: 3rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-grid { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+.footer-logo { font-family: var(--sans-en); font-weight: 700; color: var(--white); letter-spacing: 4px; }
+.footer-copy { font-family: var(--sans-en); font-size: 0.75rem; color: var(--gray-1); letter-spacing: 1px; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-family: var(--sans-en); font-size: 0.75rem; color: var(--gray-1); letter-spacing: 2px; }
+.footer-links a:hover { color: var(--coral); }
+
+/* ===== ANIMATIONS ===== */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav-menu { display: none; }
+  .hero { padding: 0 1.5rem; }
+  .hero-meta { left: 1.5rem; right: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+  .hero-meta-block { min-width: 45%; }
+  section { padding: 5rem 1.5rem; }
+  .manifesto-grid, .location-grid, .pillar-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .strategy-list { grid-template-columns: 1fr 1fr; }
+  .public-features { grid-template-columns: 1fr; }
+  .units-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
+  .gallery-item:nth-child(1) { grid-row: auto; aspect-ratio: 4/3; }
+  .gallery-item { aspect-ratio: 4/3; }
+  .data-grid { grid-template-columns: 1fr 1fr; }
+  .data-item:nth-child(2) { border-right: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">VERTICAL <span>COMMONS</span></a>
+  <ul class="nav-menu">
+    <li><a href="#film">FILM</a></li>
+    <li><a href="#concept">CONCEPT</a></li>
+    <li><a href="#location">LOCATION</a></li>
+    <li><a href="#architecture">ARCHITECTURE</a></li>
+    <li><a href="#public">PUBLIC LIFE</a></li>
+    <li><a href="#units">UNITS</a></li>
+    <li><a href="#gallery">GALLERY</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">預約賞屋</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top" style="padding-top:0;padding-bottom:0;">
+  <div class="hero-bg">
+    <img src="images/hero-exterior.jpg" alt="Vertical Commons hero" style="width:100%;height:100%;object-fit:cover;">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">VERTICAL STUDIOS · 2026 · TAICHUNG</div>
+    <h1>
+      <span>Vertical</span>
+      <span>Commons</span>
+    </h1>
+    <div class="hero-subtitle">Reclaiming Public Life Above the City</div>
+    <div class="hero-subtitle-zh">把公共生活從裙樓中釋放、還給城市</div>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-block">
+      <div class="hero-meta-label">PROJECT</div>
+      <div class="hero-meta-value">臺中南屯大觀路 11 號</div>
+    </div>
+    <div class="hero-meta-block">
+      <div class="hero-meta-label">SCALE</div>
+      <div class="hero-meta-value">20F / 53 戶 / 1,891 坪</div>
+    </div>
+    <div class="hero-meta-block">
+      <div class="hero-meta-label">DESIGN</div>
+      <div class="hero-meta-value">廖韋俐 LIAO WEI-LI</div>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </div>
+</section>
+
+<!-- ===== FILM ===== -->
+<section class="film" id="film" style="background:var(--dark);padding:0;">
+  <div style="position:relative;max-width:100%;margin:0;">
+    <div style="padding:6rem 3rem 3rem;color:var(--white);text-align:center;">
+      <div style="font-family:var(--sans-en);font-size:0.85rem;color:var(--coral);letter-spacing:5px;margin-bottom:1rem;">/ FILM · 60 SECONDS</div>
+      <h2 style="font-family:var(--sans-en);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em;">A Walk Through Vertical Commons.</h2>
+      <p style="font-family:var(--serif);font-size:1.2rem;color:var(--coral);font-style:italic;margin-bottom:0.5rem;">60 秒漫遊 · 從入口大廳到屋頂花園</p>
+      <p style="color:var(--gray-2);max-width:600px;margin:0 auto 3rem;font-size:0.95rem;line-height:1.7;">空中圖書館、空中花園、共享公設、戶內主臥 — 用影像替代圖片，感受垂直公共生活的真實尺度。</p>
+    </div>
+    <video controls preload="metadata" poster="images/video-poster.jpg" style="width:100%;max-width:1400px;display:block;margin:0 auto 6rem;outline:none;">
+      <source src="vertical-commons-film.mp4" type="video/mp4">
+      您的瀏覽器不支援影片播放。<a href="vertical-commons-film.mp4" style="color:var(--coral);">下載影片</a>
+    </video>
+  </div>
+</section>
+
+<!-- ===== MANIFESTO ===== -->
+<section class="manifesto" id="concept">
+  <div class="container">
+    <div class="section-tag">/ 01 CONCEPT</div>
+    <h2 class="section-title">A Vertical Taichung Street, Not Another Podium Tower.</h2>
+    <h3 class="section-title-zh">一條垂直的台中街道，不是另一棟裙樓塔。</h3>
+
+    <div class="manifesto-grid fade-in">
+      <div>
+        <blockquote class="manifesto-quote">"The podium-tower is the standardized formula of 20th-century urbanism — but it also kills the street."</blockquote>
+        <div class="manifesto-quote-source">— Rem Koolhaas, Delirious New York (1978)</div>
+      </div>
+      <div class="manifesto-body">
+        <p>大觀路 11 號坐落在台中的階級斷層上——北邊是七期重劃區的玻璃裙樓塔，南邊是南屯老街兩百年的紅磚街屋。<strong>這不是一塊中性的基地，這是台中戰後都市化最殘酷的縫線。</strong></p>
+        <p>主導當代台中的住宅 typology——裙樓塔（podium tower）——把公共設施圍起來、把地面從街道封閉、把公共領域縮減為「住戶限定的大廳 + 鎖在天空的 sky lounge」。</p>
+        <p><strong>VERTICAL COMMONS 提出相反的命題。</strong>公共空間不再孤立於台基或屋頂。它纏繞、穿梭、爬升——連續地包裹著住宅量體，溶解城市與家之間的歷史邊界。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2 PILLARS ===== -->
+<section class="pillars">
+  <div class="container">
+    <div class="section-tag">/ 02 DUAL ARGUMENTS</div>
+    <h2 class="section-title">Two Pillars.</h2>
+    <p class="section-lead">本案的設計論述建立在兩個核心命題上 — 重新主張公共空間於高層住居，以及將文心森林公園延伸至天空。</p>
+
+    <div class="pillar-grid fade-in">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Beyond the Podium Tower</h3>
+        <div class="pillar-zh">重新主張公共空間於高層住居</div>
+        <p>公共空間不堆疊成層，而穿梭於剖面之中。圖書館、劇場、花園、共享廚房——每一個都打斷住宅堆疊，在每一層樓都製造集體相遇的時刻。</p>
+        <p>獨立的公共電梯系統，將天空樓層真正開放給城市使用。</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>A Vertical Street</h3>
+        <div class="pillar-zh">把台中街道立起來</div>
+        <p>台中街道的四種 typology——合院、街屋、步登、高層——被縫進一道 20 層的垂直序列。一棟塔 = 一個台中住宅史的微縮。</p>
+        <p>文心森林公園的綠脊向上延伸至塔身，鳥類與昆蟲可以從公園遷徙至塔頂農場。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section class="location" id="location">
+  <div class="container">
+    <div class="section-tag">/ 03 LOCATION</div>
+    <h2 class="section-title">At the Seam of Two Taichungs.</h2>
+    <h3 class="section-title-zh">兩個台中的縫線之上</h3>
+    <p class="section-lead">介於七期重劃區與南屯老街之間，本案處於台中最具張力的都市縫線——一邊是 50 層玻璃塔的當代豪宅，一邊是 200 年前清代街屋與廟埕。</p>
+
+    <div class="location-grid fade-in">
+      <div class="location-map">
+        <img src="images/typology-map.jpg" alt="台中四種住宅 typology 分布地圖" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="location-points">
+        <div class="loc-point">
+          <div class="loc-point-num">01</div>
+          <div>
+            <div class="loc-point-title">捷運綠線 · 6 分鐘</div>
+            <div class="loc-point-desc">文心森林公園站步行可達</div>
+          </div>
+        </div>
+        <div class="loc-point">
+          <div class="loc-point-num">02</div>
+          <div>
+            <div class="loc-point-title">頂級商圈 · 10 分鐘</div>
+            <div class="loc-point-desc">七期百貨 / 新光三越 / 大遠百</div>
+          </div>
+        </div>
+        <div class="loc-point">
+          <div class="loc-point-num">03</div>
+          <div>
+            <div class="loc-point-title">文化地標 · 5-8 分鐘</div>
+            <div class="loc-point-desc">國家歌劇院 · 萬和宮（國定古蹟）</div>
+          </div>
+        </div>
+        <div class="loc-point">
+          <div class="loc-point-num">04</div>
+          <div>
+            <div class="loc-point-title">綠地公園 · 5 分鐘</div>
+            <div class="loc-point-desc">文心森林公園 · 豐樂雕塑公園</div>
+          </div>
+        </div>
+        <div class="loc-point">
+          <div class="loc-point-num">05</div>
+          <div>
+            <div class="loc-point-title">明星學區</div>
+            <div class="loc-point-desc">大觀國小 · 大墩國中 · 中興大學</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DATA ===== -->
+<section class="data">
+  <div class="container">
+    <div class="section-tag">/ 04 AT A GLANCE</div>
+    <h2 class="section-title">The Numbers.</h2>
+    <h3 class="section-title-zh">本案數字</h3>
+    <div class="data-grid">
+      <div class="data-item"><div class="data-num">386<span class="unit">坪</span></div><div class="data-label">基地面積 · 二商分區</div></div>
+      <div class="data-item"><div class="data-num">490<span class="unit">%</span></div><div class="data-label">實設容積（含獎勵 + 移轉）</div></div>
+      <div class="data-item"><div class="data-num">20<span class="unit">F</span></div><div class="data-label">地上樓層 / 地下 B4</div></div>
+      <div class="data-item"><div class="data-num">53<span class="unit">戶</span></div><div class="data-label">總戶數 · 3 種戶型樓層交錯</div></div>
+      <div class="data-item"><div class="data-num">1,891<span class="unit">坪</span></div><div class="data-label">可售樓地板面積</div></div>
+      <div class="data-item"><div class="data-num">35<span class="unit">%</span></div><div class="data-label">公設比 · 含商業屬性對外開放公設</div></div>
+      <div class="data-item"><div class="data-num">262<span class="unit">kgCO₂e/m²</span></div><div class="data-label">Embodied Carbon</div></div>
+      <div class="data-item"><div class="data-num">80<span class="unit">kWh/m²·yr</span></div><div class="data-label">能源強度 EUI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARCHITECTURE / 4 STRATEGIES ===== -->
+<section class="architecture" id="architecture">
+  <div class="container">
+    <div class="section-tag">/ 05 ARCHITECTURE</div>
+    <h2 class="section-title">Four Strategies, One Tower.</h2>
+    <h3 class="section-title-zh">四個策略 · 一棟塔</h3>
+    <p class="section-lead">從 podium 解放出來的設計手法，建立在四個明確的建築操作上。</p>
+
+    <div class="strategy-list fade-in">
+      <div class="strategy">
+        <div class="strategy-num">01</div>
+        <h4>Lift the Ground</h4>
+        <div class="strategy-zh">抬高基座</div>
+        <p>細柱將塔身抬離地面，釋放街道層，形成立體騎樓。台灣亭仔腳傳統的垂直延伸。</p>
+      </div>
+      <div class="strategy">
+        <div class="strategy-num">02</div>
+        <h4>Wind the Public</h4>
+        <div class="strategy-zh">公共纏繞</div>
+        <p>公共空間穿梭於住宅之間，每 2-3 層就有公共節點。連續的垂直公共路徑取代傳統 podium。</p>
+      </div>
+      <div class="strategy">
+        <div class="strategy-num">03</div>
+        <h4>Open the Corner</h4>
+        <div class="strategy-zh">街角開放</div>
+        <p>圓弧街角形成都市入口，連接南屯老街與七期商圈的步行軸線。</p>
+      </div>
+      <div class="strategy">
+        <div class="strategy-num">04</div>
+        <h4>Extend the Green</h4>
+        <div class="strategy-zh">綠廊延伸</div>
+        <p>文心森林公園的綠脊向上爬升至塔身，真實土壤、雨水回收、生態廊道——不只是裝飾盆栽。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PUBLIC REALM ===== -->
+<section class="public" id="public">
+  <div class="container">
+    <div class="section-tag">/ 06 PUBLIC LIFE</div>
+    <h2 class="section-title">Common Spaces, Above the City.</h2>
+    <p class="section-lead">公共空間不再被鎖在裙樓裡。三個重要節點分散於塔身，定義了新的高層住居公共性。</p>
+
+    <div class="public-features fade-in">
+      <div class="public-feature">
+        <div class="public-feature-img">
+          <img src="images/library.jpg" alt="Library Theatre" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="public-feature-floor">FLOOR B · LIBRARY · THEATRE</div>
+        <h4>The Vertical Reading Room</h4>
+        <div class="public-feature-zh">空中圖書館 / 劇場</div>
+        <p>對城市開放的圖書館 + 表演空間，獨立電梯動線，不需穿越住宅樓層。Linked Hybrid 公共爬升邏輯的台灣詮釋。</p>
+      </div>
+      <div class="public-feature">
+        <div class="public-feature-img">
+          <img src="images/skygarden.jpg" alt="The Climbing Park 空中花園" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="public-feature-floor">FLOOR C · SKYGARDEN</div>
+        <h4>The Climbing Park</h4>
+        <div class="public-feature-zh">空中花園</div>
+        <p>文心森林公園的綠帶實體爬上塔身。連續土壤、雨水回收、可供鳥類遷徙——真正的垂直生態廊道。</p>
+      </div>
+      <div class="public-feature">
+        <div class="public-feature-img">
+          <img src="images/amenity-gym.jpg" alt="Amenity Gym" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="public-feature-floor">FLOOR · GYM &amp; AMENITY</div>
+        <h4>The Skyline Gym</h4>
+        <div class="public-feature-zh">空中健身房</div>
+        <p>全戶共享 · 高樓層視野中的健身空間。健康生活成為城市享受的一部分。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNITS ===== -->
+<section class="units" id="units">
+  <div class="container">
+    <div class="section-tag">/ 07 UNITS</div>
+    <h2 class="section-title">Three Types, Interleaved.</h2>
+    <h3 class="section-title-zh">三種戶型 · 樓層交錯分布</h3>
+    <p class="section-lead">本案採取「樓層交錯」策略 — 三種戶型不再以樓段分區，而是在不同高度交替出現。每一層都可能同時有小、中、大三種戶型，讓不同客群共享同等的公共資源與城市視野。</p>
+
+    <div class="interleaved-banner">
+      <strong>INTERLEAVED PROGRAMMING　樓層交錯分布</strong>
+      <p>傳統豪宅以樓段分區（低/中/高），本案打破此邏輯：3F 可能是小戶、4F 可能是大戶、5F 可能是中戶 — 戶戶享有同等的視野、通風、與公共空間，不再以樓層高低決定生活品質。</p>
+    </div>
+
+    <div class="units-grid fade-in">
+      <div class="unit">
+        <div class="unit-plan" style="aspect-ratio:1/1;padding:1.5rem;background:var(--off);">
+          <img src="images/plan-small.jpg" alt="小戶型平面圖">
+        </div>
+        <div class="unit-body">
+          <span class="unit-tag low">小戶型　SMALL · 樓層交錯</span>
+          <h4>The SOHO Loft</h4>
+          <div class="unit-zh">青年 SOHO · 1 房</div>
+          <div class="unit-specs">
+            <div class="spec-row"><span class="label">坪數</span><span class="value">12 - 20 坪</span></div>
+            <div class="spec-row"><span class="label">單價</span><span class="value">NT$ 48 萬 / 坪</span></div>
+            <div class="spec-row"><span class="label">總價</span><span class="value">576 - 960 萬</span></div>
+            <div class="spec-row"><span class="label">戶數</span><span class="value">14 戶</span></div>
+            <div class="spec-row"><span class="label">客群</span><span class="value">28-38 歲 / 雙薪頂客</span></div>
+          </div>
+          <a href="#contact" class="unit-cta">詢問此戶型 →</a>
+        </div>
+      </div>
+      <div class="unit">
+        <div class="unit-plan" style="aspect-ratio:1/1;padding:1.5rem;background:var(--off);">
+          <img src="images/plan-mid.jpg" alt="中戶型平面圖">
+        </div>
+        <div class="unit-body">
+          <span class="unit-tag mid">中戶型　MEDIUM · 樓層交錯</span>
+          <h4>The Family Plate</h4>
+          <div class="unit-zh">雙薪小家庭 · 2+1 房</div>
+          <div class="unit-specs">
+            <div class="spec-row"><span class="label">坪數</span><span class="value">28 - 35 坪</span></div>
+            <div class="spec-row"><span class="label">單價</span><span class="value">NT$ 55 萬 / 坪</span></div>
+            <div class="spec-row"><span class="label">總價</span><span class="value">1,540 - 1,925 萬</span></div>
+            <div class="spec-row"><span class="label">戶數</span><span class="value">15 戶</span></div>
+            <div class="spec-row"><span class="label">客群</span><span class="value">35-48 歲 / 海歸新貴</span></div>
+          </div>
+          <a href="#contact" class="unit-cta">詢問此戶型 →</a>
+        </div>
+      </div>
+      <div class="unit">
+        <div class="unit-plan" style="aspect-ratio:1/1;padding:1.5rem;background:var(--off);">
+          <img src="images/plan-large.jpg" alt="大戶型平面圖">
+        </div>
+        <div class="unit-body">
+          <span class="unit-tag high">大戶型　LARGE · 樓層交錯</span>
+          <h4>The Sky Residence</h4>
+          <div class="unit-zh">多代同堂 · 3+1 房</div>
+          <div class="unit-specs">
+            <div class="spec-row"><span class="label">坪數</span><span class="value">45 - 60 坪</span></div>
+            <div class="spec-row"><span class="label">單價</span><span class="value">NT$ 80 萬 / 坪</span></div>
+            <div class="spec-row"><span class="label">總價</span><span class="value">3,600 - 4,800 萬</span></div>
+            <div class="spec-row"><span class="label">戶數</span><span class="value">24 戶</span></div>
+            <div class="spec-row"><span class="label">客群</span><span class="value">50+ 歲 / 換屋升級</span></div>
+          </div>
+          <a href="#contact" class="unit-cta">詢問此戶型 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="interleaved-banner" style="margin-top:3rem;border-color:var(--sage);">
+      <strong style="color:var(--sage);">TOTAL　53 戶 · 3 種戶型 · 樓層交錯分布</strong>
+      <p>小戶型 14 戶（NT$ 48 萬/坪） · 中戶型 15 戶（NT$ 55 萬/坪） · 大戶型 24 戶（NT$ 80 萬/坪）。同戶型分散於不同樓層，戶戶共享空中花園、健身房、咖啡廳與圖書館等公共資源。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-tag">/ 08 GALLERY</div>
+    <h2 class="section-title">Visualizations.</h2>
+    <h3 class="section-title-zh">建築影像</h3>
+    <p class="section-lead">外觀、剖面、室內——從都市尺度到使用者尺度的視覺呈現。</p>
+
+    <div class="gallery-section fade-in">
+      <div class="gallery-section-title">EXTERIOR &amp; SKY GARDENS　外觀與空中花園</div>
+      <div class="gallery-grid">
+        <div class="gallery-item large"><img src="images/exterior.jpg" alt="建築外觀"></div>
+        <div class="gallery-item"><img src="images/atrium.jpg" alt="中庭花園"></div>
+        <div class="gallery-item"><img src="images/yoga-garden.jpg" alt="空中瑜珈花園"></div>
+        <div class="gallery-item"><img src="images/skygarden.jpg" alt="The Climbing Park"></div>
+        <div class="gallery-item"><img src="images/amenity-floor.jpg" alt="公設樓層"></div>
+      </div>
+    </div>
+
+    <div class="gallery-section fade-in">
+      <div class="gallery-section-title">PUBLIC INTERIORS　公共室內</div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="images/lobby.jpg" alt="入口大廳"></div>
+        <div class="gallery-item"><img src="images/library.jpg" alt="圖書館 / 劇場"></div>
+        <div class="gallery-item"><img src="images/amenity-gym.jpg" alt="健身房"></div>
+        <div class="gallery-item"><img src="images/render-living.jpg" alt="共享客廳"></div>
+      </div>
+    </div>
+
+    <div class="gallery-section fade-in">
+      <div class="gallery-section-title">UNIT INTERIORS　戶內渲染</div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="images/render-living2.jpg" alt="客廳"></div>
+        <div class="gallery-item"><img src="images/render-kitchen.jpg" alt="廚房"></div>
+        <div class="gallery-item"><img src="images/render-bedroom-view.jpg" alt="主臥城市視野"></div>
+        <div class="gallery-item"><img src="images/render-master-bath.jpg" alt="主臥+衛浴"></div>
+        <div class="gallery-item"><img src="images/render-bedroom2.jpg" alt="次臥"></div>
+        <div class="gallery-item"><img src="images/render-bedroom.jpg" alt="臥房"></div>
+        <div class="gallery-item"><img src="images/unit-low.jpg" alt="小戶型內部"></div>
+        <div class="gallery-item"><img src="images/render-master-view.jpg" alt="主臥視野"></div>
+      </div>
+    </div>
+
+    <div class="gallery-section fade-in">
+      <div class="gallery-section-title">DRAWINGS &amp; ANALYSIS　圖紙與分析</div>
+      <div class="gallery-grid">
+        <div class="gallery-item drawing large"><img src="images/section.jpg" alt="剖面"></div>
+        <div class="gallery-item drawing"><img src="images/structure.jpg" alt="結構策略"></div>
+        <div class="gallery-item drawing"><img src="images/typology-map.jpg" alt="台中四種 typology 地圖"></div>
+        <div class="gallery-item drawing"><img src="images/ground-floor-annotated.jpg" alt="地面層平面 (含動線)"></div>
+        <div class="gallery-item drawing"><img src="images/ground-floor-plan.jpg" alt="地面層平面"></div>
+        <div class="gallery-item drawing"><img src="images/plan-small.jpg" alt="小戶型平面"></div>
+        <div class="gallery-item drawing"><img src="images/plan-mid.jpg" alt="中戶型平面"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-tag">/ 09 INQUIRY</div>
+    <h2 class="section-title">Reserve Your Visit.</h2>
+    <h3 class="section-title-zh">預約賞屋 · 線上諮詢</h3>
+
+    <div class="contact-grid fade-in">
+      <div class="contact-info">
+        <p>VERTICAL COMMONS 接待中心，誠摯邀請您預約專人導覽。漫遊我們的垂直公共領域，親身體驗一棟拒絕裙樓塔的住宅。</p>
+        <p style="margin-top:3rem"><strong>SHOWROOM</strong>臺中市南屯區大觀路 11 號<br>（基地現場接待中心）</p>
+        <p><strong>HOURS</strong>每日 10:00 - 19:00（週二公休）</p>
+        <p><strong>TEL</strong>04-XXXX-XXXX</p>
+        <p><strong>EMAIL</strong>info@vertical-commons.com</p>
+        <p><strong>SOCIAL</strong>@verticalcommons.tw</p>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('感謝您的興趣，專人將盡快與您聯繫。');">
+        <input type="text" placeholder="姓名 NAME" required>
+        <input type="tel" placeholder="聯絡電話 PHONE" required>
+        <input type="email" placeholder="電子信箱 EMAIL" required>
+        <select required>
+          <option value="">感興趣戶型 UNIT TYPE</option>
+          <option>小戶型 SMALL · 1 房 / 12-20 坪 / NT$ 48 萬·坪</option>
+          <option>中戶型 MEDIUM · 2+1 房 / 28-35 坪 / NT$ 55 萬·坪</option>
+          <option>大戶型 LARGE · 3+1 房 / 45-60 坪 / NT$ 80 萬·坪</option>
+          <option>不確定 / 想了解更多</option>
+        </select>
+        <textarea rows="3" placeholder="想說 MESSAGE (optional)"></textarea>
+        <button type="submit">送出預約 RESERVE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo">VERTICAL COMMONS</div>
+    <div class="footer-copy">© 2026 廖韋俐 LIAO WEI-LI · 成大建築 2026 Vertical Studios · 指導：宋立文 Li-Wen Sung</div>
+    <div class="footer-links">
+      <a href="#concept">CONCEPT</a>
+      <a href="#units">UNITS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
